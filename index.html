@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Rafay 💖</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Global Aesthetic Adjustments */
+        body {
+            background-color: #0d0d11;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Premium Enter Screen Overlay */
+        #enter__screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a1a24 0%, #07070a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+        }
+
+        #enter__screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .enter__btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: #fff;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .enter__btn:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 117, 140, 0.7);
+        }
+
+        /* Animated Elegant Lyrics Styling */
+        .lyrics-container {
+            width: 100%;
+            text-align: center;
+            margin: 25px 0;
+            min-height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #lyrics-display {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 117, 140, 0.6), 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            opacity: 0;
+            transform: translateY(12px);
+            font-style: italic;
+        }
+
+        #lyrics-display.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* UNIFIED PREMIUM BUTTON DESIGN SYSTEM */
+        .btn {
+            margin-bottom: 18px !important;
+        }
+
+        .btn button {
+            width: 100%;
+            max-width: 280px;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Letter Button Aesthetic */
+        #btn__letter {
+            background: linear-gradient(135deg, rgba(255, 117, 140, 0.8), rgba(255, 126, 179, 0.8));
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.3);
+        }
+        #btn__letter:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Memories Button Aesthetic */
+        #btn__memories {
+            background: linear-gradient(135deg, rgba(255, 75, 122, 0.8), rgba(255, 107, 107, 0.8));
+            box-shadow: 0 4px 15px rgba(255, 75, 122, 0.3);
+        }
+        #btn__memories:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 75, 122, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Change Vibe Active Control Aesthetic */
+        .aesthetic-vibe-btn {
+            background: linear-gradient(45deg, #6a11cb, #2575fc, #ff6b6b);
+            background-size: 200% 200%;
+            box-shadow: 0 4px 20px rgba(37, 117, 252, 0.4);
+            animation: vibeGradient 6s ease infinite;
+        }
+
+        .aesthetic-vibe-btn:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.6);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes vibeGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* PERSISTENT VIEW DESIGN FOR THEATER ACTION OVERLAY BUTTON */
+        #btn__vibe.theater-active {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 3500;
+            transform: scale(0.9);
+            opacity: 0.9;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            box-shadow: 0 4px 25px rgba(0, 180, 219, 0.5);
+            max-width: 200px;
+            padding: 12px 24px;
+        }
+        
+        #btn__vibe.theater-active:hover {
+            opacity: 1;
+            transform: scale(0.95);
+            box-shadow: 0 6px 30px rgba(0, 180, 219, 0.7);
+        }
+
+        /* GLASSMORPHISM MEMORIES MODAL SCREEN */
+        .memoriesPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 14, 0.94);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 50px 20px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .memoriesPage.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .closeMemory {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 2.3rem;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .closeMemory:hover {
+            color: #ff758c;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .memoryTitle {
+            color: #fff;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 45px;
+            background: linear-gradient(45deg, #fff, #ff758c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 117, 140, 0.3);
+        }
+
+        .memoryContainer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            max-width: 1200px;
+            width: 100%;
+            padding-bottom: 40px;
+        }
+
+        .memoryCard {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 18px;
+            width: 310px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+            text-align: center;
+        }
+
+        .memoryCard:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 117, 140, 0.4);
+            box-shadow: 0 20px 40px rgba(255, 117, 140, 0.15);
+        }
+
+        .memoryFrame {
+            width: 100%;
+            height: 380px;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #050507;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .memoryFrame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .memoryCard:hover .memoryFrame img {
+            transform: scale(1.03);
+        }
+
+        .memoryCard h3 {
+            color: rgba(255,255,255,0.9);
+            margin-top: 18px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* CINEMATIC HIGH-FIDELITY VIDEO OVERLAY */
+        #vibe__theater {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #vibe__theater video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="enter__screen">
+        <button class="enter__btn" id="btn__enter">
+            Click Here to Enter 💖
+            <i class="fa-solid fa-play"></i>
+        </button>
+    </div>
+
+    <audio id="bg__music" loop>
+        <source src="./images/mp3.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="vibe__theater">
+        <video id="vibe__player" loop playsinline></video>
+    </div>
+
+    <div id="wrapper">
+
+        <div class="flag__birthday">
+
+            <img src="./images/1.png" class="flag__left" width="320">
+
+            <img src="./images/1.png" class="flag__right" width="320">
+
+        </div>
+
+        <div class="content">
+
+            <div class="left">
+
+                <div class="title">
+
+                    <h1 class="happy">
+
+                        <span style="--t:0s">H</span>
+                        <span style="--t:0.1s">A</span>
+                        <span style="--t:0.2s">P</span>
+                        <span style="--t:0.3s">P</span>
+                        <span style="--t:0.4s">Y</span>
+
+                    </h1>
+
+                    <h1 class="birthday">
+
+                        <span style="--t:0.5s">B</span>
+                        <span style="--t:0.6s">I</span>
+                        <span style="--t:0.7s">R</span>
+                        <span style="--t:0.8s">T</span>
+                        <span style="--t:0.9s">H</span>
+                        <span style="--t:1s">D</span>
+                        <span style="--t:1.1s">A</span>
+                        <span style="--t:1.2s">Y</span>
+
+                    </h1>
+
+                    <div class="hat">
+
+                        <img src="./images/hat.png" width="120">
+
+                    </div>
+
+                </div>
+
+                <div class="date__of__birth">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <span>17 May ✨</span>
+
+                    <i class="fa-solid fa-star"></i>
+
+                </div>
+
+                <div class="lyrics-container">
+                    <p id="lyrics-display"></p>
+                </div>
+
+                <div class="btn">
+
+                    <button id="btn__letter">
+
+                        Click Here Rafay 💌
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="btn">
+
+                    <button id="btn__memories">
+
+                        Memories 💖
+
+                        <i class="fa-solid fa-image"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="btn" id="vibe-btn-container">
+
+                    <button id="btn__vibe" class="aesthetic-vibe-btn">
+
+                        Change Vibe ✨
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="right">
+
+                <div class="box__account">
+
+                    <div class="image">
+
+                        <img src="./images/unnamed.png">
+
+                    </div>
+
+                    <div class="name">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <span>Dear Rafay</span>
+
+                        <i class="fa-solid fa-heart"></i>
+
+                    </div>
+
+                    <div class="balloon_one">
+
+                        <img src="./images/balloon1.png" width="100">
+
+                    </div>
+
+                    <div class="balloon_two">
+
+                        <img src="./images/balloon2.png" width="100">
+
+                    </div>
+
+                </div>
+
+                <div class="cricle">
+
+                    <div class="text__cricle">
+
+                        <span style="--i:1">h</span>
+                        <span style="--i:2">a</span>
+                        <span style="--i:3">p</span>
+                        <span style="--i:4">p</span>
+                        <span style="--i:5">y</span>
+                        <span style="--i:6">-</span>
+                        <span style="--i:7">b</span>
+                        <span style="--i:8">i</span>
+                        <span style="--i:9">r</span>
+                        <span style="--i:10">t</span>
+                        <span style="--i:11">h</span>
+                        <span style="--i:12">d</span>
+                        <span style="--i:13">a</span>
+                        <span style="--i:14">y</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="decorate_star star1"></div>
+        <div class="decorate_star star2"></div>
+        <div class="decorate_star star3"></div>
+        <div class="decorate_star star4"></div>
+        <div class="decorate_star star5"></div>
+
+        <div class="boxMail">
+
+            <i class="fa-solid fa-xmark closeLetter"></i>
+
+            <div class="boxMail-container">
+
+                <div class="card1">
+
+                    <div class="userImg">
+
+                        <img src="./images/unnamed.png">
+
+                    </div>
+
+                    <h3>Happy Birthday Rafay 💖</h3>
+
+                </div>
+
+                <div class="card2">
+
+                    <div class="card2-content">
+
+                        <h3>To You ✨</h3>
+
+                        <h2>
+
+                            Happy Birthday Rafay 💖<br><br>
+
+                            Wishing you happiness, success,
+                            peace, laughter and unforgettable memories.
+                            May your smile always stay bright
+                            and may all your dreams come true ✨
+
+                        </h2>
+
+                        <div class="imageCute2">
+
+                            <img src="./images/cute2.png">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="memoriesPage">
+
+            <i class="fa-solid fa-xmark closeMemory"></i>
+
+            <h1 class="memoryTitle">Our Memories ✨</h1>
+
+            <div class="memoryContainer">
+
+                <div class="memoryCard">
+                    <div class="memoryFrame">
+                        <img src="./images/2.png">
+                    </div>
+                    <h3>Discord Face Rev Talks 😂</h3>
+                </div>
+
+                <div class="memoryCard">
+                    <div class="memoryFrame">
+                        <img src="./images/3.png">
+                    </div>
+                    <h3>Mew vs Gengar 🎮</h3>
+                </div>
+
+                <div class="memoryCard">
+                    <div class="memoryFrame">
+                        <img src="./images/4.png">
+                    </div>
+                    <h3>Unlimited Dots Flash HELP 💖</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // AUDIO AND OVERLAY LOGIC
+        let btnEnter = document.querySelector('#btn__enter');
+        let enterScreen = document.querySelector('#enter__screen');
+        let bgMusic = document.querySelector('#bg__music');
+
+        btnEnter.onclick = () => {
+            bgMusic.play().catch(error => {
+                console.log("Autoplay context initialization failed:", error);
+            });
+            enterScreen.classList.add('fade-out');
+        }
+
+        // TIMED LYRICS SYNCHRONIZATION DATA
+        const lyricsData = [
+            { time: 9.29, text: "Moon, a hole of light" },
+            { time: 13.07, text: "Through the big top tent up high" },
+            { time: 17.20, text: "Here before and after me" },
+            { time: 21.33, text: "Shinin' down on me" },
+            { time: 26.21, text: "Moon, tell me if I could" },
+            { time: 29.61, text: "Send up my heart to you?" },
+            { time: 33.88, text: "So, when I die, which I must do" },
+            { time: 37.50, text: "Could it shine down here with you?" },
+            { time: 42.05, text: "'Cause my love is mine, all mine" },
+            { time: 46.45, text: "I love mine, mine, mine" },
+            { time: 50.85, text: "Nothing in the world belongs to me" },
+            { time: 54.55, text: "But my love mine, all mine, all mine" },
+            { time: 61.79, text: "" }, 
+            { time: 78.98, text: "My baby, here on earth" }, 
+            { time: 82.42, text: "Showed me what my heart was worth" },
+            { time: 86.52, text: "So, when it comes to be my turn" },
+            { time: 90.33, text: "Could you shine it down here for her?" },
+            { time: 94.68, text: "'Cause my love is mine, all mine" },
+            { time: 99.13, text: "I love mine, mine, mine" },
+            { time: 103.40, text: "Nothing in the world belongs to me" },
+            { time: 107.12, text: "But my love mine, all mine" },
+            { time: 112.13, text: "Nothing in the world is mine for free" },
+            { time: 115.98, text: "But my love mine, all mine, all mine" },
+            { time: 122.55, text: "" } 
+        ];
+
+        let displayElement = document.querySelector('#lyrics-display');
+        let currentLineIndex = -1;
+
+        bgMusic.ontimeupdate = () => {
+            let currentTime = bgMusic.currentTime;
+            let activeIndex = -1;
+
+            for (let i = 0; i < lyricsData.length; i++) {
+                if (currentTime >= lyricsData[i].time) {
+                    activeIndex = i;
+                } else {
+                    break;
+                }
+            }
+
+            if (activeIndex !== currentLineIndex) {
+                currentLineIndex = activeIndex;
+                
+                if (currentLineIndex >= 0) {
+                    let nextText = lyricsData[currentLineIndex].text;
+                    displayElement.classList.remove('show');
+                    
+                    setTimeout(() => {
+                        displayElement.innerText = nextText;
+                        if (nextText !== "") {
+                            displayElement.classList.add('show');
+                        }
+                    }, 250); 
+                } else {
+                    displayElement.innerText = "";
+                    displayElement.classList.remove('show');
+                }
+            }
+        };
+
+        // LETTER WINDOW LOGIC
+        let btnLetter = document.querySelector('#btn__letter');
+        let boxMail = document.querySelector('.boxMail');
+        let closeLetter = document.querySelector('.closeLetter');
+
+        btnLetter.onclick = () => {
+            boxMail.classList.add('active');
+        }
+
+        closeLetter.onclick = () => {
+            boxMail.classList.remove('active');
+        }
+
+        // MEMORIES PAGE MODAL LOGIC
+        let btnMemory = document.querySelector('#btn__memories');
+        let memoryPage = document.querySelector('.memoriesPage');
+        let closeMemory = document.querySelector('.closeMemory');
+
+        btnMemory.onclick = () => {
+            memoryPage.classList.add('active');
+        }
+
+        closeMemory.onclick = () => {
+            memoryPage.classList.remove('active');
+        }
+
+        // --- STEP-BY-STEP MANUAL VIBE SEQUENCER ---
+        let btnVibe = document.querySelector('#btn__vibe');
+        let vibeContainer = document.querySelector('#vibe-btn-container');
+        let theaterOverlay = document.querySelector('#vibe__theater');
+        let videoPlayer = document.querySelector('#vibe__player');
+
+        const vibeVideos = [
+            "./images/16.mp4",
+            "./images/17.mp4",
+            "./images/18.mp4"
+        ];
+        
+        let currentStage = -1; 
+
+        btnVibe.onclick = () => {
+            currentStage++;
+
+            if (currentStage === 0) {
+                bgMusic.pause();
+                theaterOverlay.style.display = "flex";
+                
+                btnVibe.classList.add('theater-active');
+                document.body.appendChild(btnVibe);
+
+                videoPlayer.src = vibeVideos[0];
+                btnVibe.innerHTML = 'Next Vibe ✨ <i class="fa-solid fa-forward"></i>';
+                videoPlayer.play().catch(e => console.log(e));
+
+            } else if (currentStage === 1) {
+                videoPlayer.src = vibeVideos[1];
+                btnVibe.innerHTML = 'Next Vibe ✨ <i class="fa-solid fa-forward"></i>';
+                videoPlayer.play().catch(e => console.log(e));
+
+            } else if (currentStage === 2) {
+                videoPlayer.src = vibeVideos[2];
+                btnVibe.innerHTML = 'Exit Vibe ❌ <i class="fa-solid fa-xmark"></i>';
+                videoPlayer.play().catch(e => console.log(e));
+
+            } else {
+                exitTheater();
+            }
+        };
+
+        function exitTheater() {
+            currentStage = -1; 
+            theaterOverlay.style.display = "none";
+            videoPlayer.pause();
+            videoPlayer.src = "";
+            
+            btnVibe.classList.remove('theater-active');
+            btnVibe.innerHTML = 'Change Vibe ✨ <i class="fa-solid fa-wand-magic-sparkles"></i>';
+            vibeContainer.appendChild(btnVibe);
+
+            bgMusic.play().catch(error => {
+                console.log("Resuming track error handling:", error);
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,649 @@
+@import url('https://fonts.googleapis.com/css2?family=Coiny&family=Titan+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nerko+One&family=Sriracha&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --pink:#ff6fa5;
+    --darkPink:#ff3f87;
+    --light:#fff6fb;
+    --white:#ffffff;
+    --black:#222;
+    --glass:rgba(255,255,255,0.12);
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#ffc0da,#ffe7f1);
+}
+
+/* BACKGROUND */
+
+#wrapper{
+    position: relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at top left,rgba(255,255,255,0.5),transparent 30%),
+    radial-gradient(circle at bottom right,rgba(255,255,255,0.4),transparent 30%),
+    linear-gradient(135deg,#ffd5e5,#ffc4dd,#ffe9f4);
+}
+
+/* FLOATING STARS */
+
+.decorate_star{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 20px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+.star1{
+    width:15px;
+    height:15px;
+    top:10%;
+    left:20%;
+}
+
+.star2{
+    width:10px;
+    height:10px;
+    top:20%;
+    right:25%;
+}
+
+.star3{
+    width:12px;
+    height:12px;
+    top:55%;
+    left:45%;
+}
+
+.star4{
+    width:18px;
+    height:18px;
+    bottom:15%;
+    left:10%;
+}
+
+.star5{
+    width:13px;
+    height:13px;
+    bottom:25%;
+    right:35%;
+}
+
+@keyframes twinkle{
+    from{
+        transform:scale(.8);
+        opacity:.5;
+    }
+    to{
+        transform:scale(1.3);
+        opacity:1;
+    }
+}
+
+/* FLAGS */
+
+.flag__birthday{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    position:absolute;
+    top:-220px;
+    animation: dropFlag 2s forwards;
+    z-index:2;
+}
+
+.flag__left{
+    transform:rotate(-10deg);
+}
+
+.flag__right{
+    transform:rotate(10deg) scaleX(-1);
+}
+
+@keyframes dropFlag{
+    to{
+        top:-20px;
+    }
+}
+
+/* MAIN CONTENT */
+
+.content{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    gap:30px;
+}
+
+/* LEFT */
+
+.left{
+    width:45%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+/* TITLE */
+
+.title{
+    position:relative;
+    text-align:center;
+}
+
+.happy,
+.birthday{
+    font-family:"Titan One", sans-serif;
+    font-size:5rem;
+    line-height:1.1;
+    letter-spacing:5px;
+}
+
+.happy{
+    color:white;
+    text-shadow:
+    4px 4px 0 #222,
+    0 0 20px white;
+}
+
+.birthday{
+    color:var(--pink);
+    text-shadow:
+    4px 4px 0 #222,
+    0 0 20px #ff7db0;
+}
+
+.happy span,
+.birthday span{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(60px);
+    animation: textUp .6s forwards;
+    animation-delay:var(--t);
+}
+
+@keyframes textUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HAT */
+
+.hat{
+    position:absolute;
+    right:-40px;
+    top:-120px;
+    animation: hatDrop 2s 5s forwards ease;
+    transform:rotate(-40deg);
+}
+
+@keyframes hatDrop{
+    to{
+        top:-30px;
+        transform:rotate(0deg);
+    }
+}
+
+/* DATE */
+
+.date__of__birth{
+    margin-top:20px;
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(10px);
+    border:3px solid #222;
+    border-radius:50px;
+    padding:12px 35px;
+    font-family:"Sriracha", cursive;
+    font-size:1.2rem;
+    color:#222;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    animation: floaty 4s infinite ease-in-out;
+}
+
+@keyframes floaty{
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* BUTTONS */
+
+.btn{
+    margin-top:25px;
+}
+
+#btn__letter,
+#btn__memories{
+    position:relative;
+    padding:14px 35px;
+    border:none;
+    border-radius:60px;
+    background:linear-gradient(135deg,var(--pink),var(--darkPink));
+    color:white;
+    font-size:1rem;
+    font-family:"Sriracha", cursive;
+    cursor:pointer;
+    overflow:hidden;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(255,105,160,.4);
+}
+
+#btn__letter:hover,
+#btn__memories:hover{
+    transform:translateY(-6px) scale(1.05);
+    box-shadow:0 15px 35px rgba(255,105,160,.6);
+}
+
+#btn__letter::before,
+#btn__memories::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:-100%;
+    background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.5),
+    transparent
+    );
+    transition:.6s;
+}
+
+#btn__letter:hover::before,
+#btn__memories:hover::before{
+    left:100%;
+}
+
+/* RIGHT */
+
+.right{
+    width:55%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* PROFILE CARD */
+
+.box__account{
+    position:relative;
+    width:430px;
+    height:430px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    backdrop-filter:blur(15px);
+    border:4px solid rgba(255,255,255,.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 40px rgba(255,105,180,.4);
+    animation: floatCard 5s infinite ease-in-out;
+}
+
+@keyframes floatCard{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.image{
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid white;
+    box-shadow:0 0 30px rgba(255,255,255,.7);
+}
+
+.image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* NAME */
+
+.name{
+    position:absolute;
+    bottom:-20px;
+    background:linear-gradient(135deg,var(--pink),var(--darkPink));
+    padding:12px 30px;
+    border-radius:50px;
+    color:white;
+    font-family:'Dancing Script', cursive;
+    font-size:2rem;
+    border:3px solid white;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* BALLOONS */
+
+.balloon_one,
+.balloon_two{
+    position:absolute;
+    animation: balloonFloat 3s infinite ease-in-out;
+}
+
+.balloon_one{
+    left:-70px;
+    top:-40px;
+}
+
+.balloon_two{
+    right:-60px;
+    bottom:20px;
+}
+
+@keyframes balloonFloat{
+    50%{
+        transform:translateY(-15px) rotate(4deg);
+    }
+}
+
+/* CIRCLE */
+
+.cricle{
+    position:absolute;
+    top:20px;
+    right:30px;
+}
+
+.text__cricle{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:white;
+    border:5px solid #222;
+    animation: spin 8s linear infinite;
+    position:relative;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.text__cricle span{
+    position:absolute;
+    left:50%;
+    top:0;
+    transform-origin:0 55px;
+    transform:rotate(calc(var(--i) * 24deg));
+    font-size:.8rem;
+    font-family:"Sriracha", cursive;
+}
+
+.cricle i{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:var(--pink);
+    font-size:1.5rem;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+    50%{
+        transform:translate(-50%,-50%) scale(1.3);
+    }
+}
+
+/* MEMORY PAGE */
+
+.memoriesPage{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    opacity:0;
+    visibility:hidden;
+    transition:.5s;
+    overflow-y:auto;
+}
+
+.memoriesPage.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.memoryTitle{
+    color:white;
+    font-size:4rem;
+    margin-bottom:40px;
+    font-family:'Dancing Script', cursive;
+    text-shadow:0 0 20px #ff75b5;
+}
+
+.memoryContainer{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:20px;
+}
+
+.memoryCard{
+    width:300px;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    border-radius:30px;
+    padding:20px;
+    border:2px solid rgba(255,255,255,.2);
+    transition:.5s;
+}
+
+.memoryCard:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 40px rgba(255,105,180,.5);
+}
+
+.memoryFrame{
+    width:100%;
+    height:400px;
+    overflow:hidden;
+    border-radius:20px;
+    border:4px solid white;
+}
+
+.memoryFrame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.memoryCard:hover img{
+    transform:scale(1.08);
+}
+
+.memoryCard h3{
+    color:white;
+    text-align:center;
+    margin-top:15px;
+}
+
+.closeMemory{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* BOX MAIL */
+
+.boxMail{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.5s;
+    z-index:999;
+}
+
+.boxMail.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.boxMail-container{
+    width:750px;
+    height:500px;
+    display:flex;
+    transform-style:preserve-3d;
+    transition:.5s;
+}
+
+.boxMail-container:hover{
+    transform:rotate(-4deg);
+}
+
+.card1,
+.card2{
+    width:50%;
+    height:100%;
+    position:relative;
+}
+
+.card1{
+    background:linear-gradient(135deg,#ff7eb3,#ff4d8d);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    border-radius:20px 0 0 20px;
+}
+
+.card2{
+    background:white;
+    border-radius:0 20px 20px 0;
+    overflow:hidden;
+}
+
+.card2-content{
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ffb1cf,#ff6fa5);
+    color:white;
+    padding:30px;
+}
+
+.card2-content h2{
+    margin-top:30px;
+    font-family:'Dancing Script', cursive;
+    line-height:1.7;
+}
+
+.userImg{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    overflow:hidden;
+    border:4px solid white;
+    margin-bottom:20px;
+}
+
+.userImg img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.fa-xmark{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    body{
+        overflow:auto;
+    }
+
+    .content{
+        flex-direction:column;
+        padding-top:120px;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .happy,
+    .birthday{
+        font-size:2.8rem;
+    }
+
+    .image{
+        width:240px;
+        height:240px;
+    }
+
+    .box__account{
+        width:300px;
+        height:300px;
+    }
+
+    .memoryCard{
+        width:90%;
+    }
+
+    .boxMail-container{
+        width:95%;
+        height:420px;
+    }
+
+    .card2-content h2{
+        font-size:1rem;
+    }
+
+    .memoryTitle{
+        font-size:2.5rem;
+    }
+}
